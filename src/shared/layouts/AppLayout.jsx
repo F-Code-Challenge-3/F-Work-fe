@@ -32,6 +32,7 @@ export function AppLayout() {
       <header className={styles.header}>
         <div className={styles.bar}>
           <Link to={account ? HOME_BY_ROLE[activeRole] : "/jobs"} className={styles.brand}>
+            <img src="/favicon.svg" alt="" width="32" height="32" />
             F-Work
           </Link>
           <nav className={styles.nav} aria-label="Menu chính">
