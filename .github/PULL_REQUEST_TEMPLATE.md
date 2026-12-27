@@ -1,18 +1,18 @@
-## Việc đã làm
+## What changed
 
--
+- 
 
 Closes #
 
-## Tài liệu liên quan
+## Related documents
 
 UC: · BR:
 
-## Đã kiểm tra
+## Checks
 
-- [ ] `npm run lint` và `npm run build` không lỗi
-- [ ] Đã chạy các ST:
-- [ ] Đã xem ở màn hình điện thoại và máy tính
-- [ ] Không có `.env`, API key hay dữ liệu người thật
+- [ ] `npm run lint`, `npm test` and `npm run build` pass
+- [ ] STs run: 
+- [ ] Checked on mobile and desktop widths
+- [ ] No `.env`, API keys or real people's data
 
-## Ảnh chụp màn hình
+## Screenshots
