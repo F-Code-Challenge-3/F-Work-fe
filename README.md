@@ -1,37 +1,37 @@
 # F-Work Frontend
 
-React + Vite, viết bằng JavaScript.
+React + Vite, written in JavaScript.
 
-- Mới bắt đầu: đọc `onboarding/kien-thuc-co-ban.md` trong repo `F-Work-document`.
-- Trước khi viết code: đọc [CODING_CONVENTIONS.md](CODING_CONVENTIONS.md).
+- New here? Read [Basics before coding](https://github.com/F-Code-Challenge-3/F-Work-document/blob/main/onboarding/kien-thuc-co-ban.md) (Vietnamese).
+- Before writing code, read [CODING_CONVENTIONS.md](CODING_CONVENTIONS.md) (Vietnamese).
 
-## Chạy hằng ngày
+## Daily commands
 
 ```bash
-npm install     # sau khi clone, hoặc khi package.json đổi
-npm run dev     # chạy web
-npm run lint    # kiểm tra lỗi code
-npm test        # chạy test
-npm run build   # chạy trước khi tạo PR
+npm install     # after cloning, or when package.json changes
+npm run dev     # start the app
+npm run lint    # check for code problems
+npm test        # run tests
+npm run build   # run before opening a PR
 ```
 
-Sao chép `.env.example` thành `.env` và điền địa chỉ BE.
+Copy `.env.example` to `.env` and fill in the BE address.
 
-## Tài khoản dùng thử
+## Demo accounts
 
-FE đang chạy bằng **dữ liệu giả**, chưa cần BE. Mật khẩu chung: `Matkhau123`.
+The app currently runs on **mock data**, so no BE is needed. Password for all accounts: `Matkhau123`.
 
-| Email | Vai trò |
+| Email | Role |
 |---|---|
-| `ungvien1@example.com` | Ứng viên |
-| `haivaitro@example.com` | Ứng viên và nhà tuyển dụng |
-| `admin@example.com` | Quản trị viên |
+| `ungvien1@example.com` | Candidate |
+| `haivaitro@example.com` | Candidate and Recruiter |
+| `admin@example.com` | Admin |
 
-## Làm một màn hình mới
+## Building a new screen
 
-1. Mở `/mau` khi đang chạy web để xem các component có sẵn.
-2. Chép màn hình mẫu gần giống nhất:
-   - Có form: `features/auth/pages/LoginPage.jsx`
-   - Có danh sách: `features/jobs/pages/JobListPage.jsx` và `features/jobs/hooks/useJobs.js`
-3. Trong `src/app/router.jsx`, thay `<ComingSoonPage />` của màn đó bằng trang vừa làm.
-4. BE xong API thì chỉ sửa `services.js`: thay phần dữ liệu giả bằng dòng ghi ở "API thật".
+1. Open `/mau` while the app is running to see the available components.
+2. Copy the closest sample screen:
+   - Form: `features/auth/pages/LoginPage.jsx`
+   - List: `features/jobs/pages/JobListPage.jsx` and `features/jobs/hooks/useJobs.js`
+3. In `src/app/router.jsx`, replace that screen's `<ComingSoonPage />` with your page.
+4. When the BE API is ready, change only `services.js`: replace the mock code with the line marked "API thật" (real API).
