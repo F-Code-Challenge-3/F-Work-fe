@@ -1,0 +1,88 @@
+:root {
+  --color-ink: #12303f;
+  --color-ink-soft: #4a6472;
+  --color-primary: #0b5c7a;
+  --color-primary-dark: #084459;
+  --color-primary-soft: #dcebf1;
+  --color-highlight: #f2b33d;
+  --color-page: #eef3f6;
+  --color-surface: #ffffff;
+  --color-line: #c9d6dd;
+  --color-control-line: #72899a;
+  --color-danger: #b3261e;
+  --color-danger-soft: #fbe9e7;
+  --color-success: #1c6b45;
+  --color-success-soft: #e0f1e8;
+  --color-warning: #7a5200;
+  --color-warning-soft: #fdf1d8;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 40px;
+
+  --text-sm: 0.875rem;
+  --text-md: 1rem;
+  --text-lg: 1.25rem;
+  --text-xl: 1.75rem;
+
+  --radius: 6px;
+  --page-width: 1120px;
+
+  font-family: "Be Vietnam Pro", system-ui, sans-serif;
+  color: var(--color-ink);
+  background: var(--color-page);
+  line-height: 1.55;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body,
+h1,
+h2,
+h3,
+p,
+ul,
+dl,
+dd {
+  margin: 0;
+}
+
+ul {
+  padding: 0;
+  list-style: none;
+}
+
+h1 {
+  font-size: var(--text-xl);
+  line-height: 1.25;
+}
+
+h2 {
+  font-size: var(--text-lg);
+  line-height: 1.35;
+}
+
+a {
+  color: var(--color-primary);
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-highlight);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 2px var(--color-ink);
+}

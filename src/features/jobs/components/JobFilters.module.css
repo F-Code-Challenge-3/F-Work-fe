@@ -1,0 +1,25 @@
+.filters {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: end;
+  gap: var(--space-3);
+}
+
+.keyword,
+.filters > button {
+  grid-column: 1 / -1;
+}
+
+@media (min-width: 768px) {
+  .filters {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .keyword {
+    grid-column: span 2;
+  }
+
+  .filters > button {
+    grid-column: auto;
+  }
+}

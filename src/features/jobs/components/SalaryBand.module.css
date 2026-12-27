@@ -1,0 +1,31 @@
+.salary {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.amount {
+  font-size: var(--text-lg);
+  font-weight: 700;
+}
+
+.track {
+  position: relative;
+  height: 10px;
+  border-radius: 2px;
+  background: var(--color-primary-soft);
+}
+
+.band {
+  position: absolute;
+  inset-block: 0;
+  min-width: 4px;
+  border-radius: 2px;
+  background: var(--color-highlight);
+}
+
+.ends {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.75rem;
+  color: var(--color-ink-soft);
+}
