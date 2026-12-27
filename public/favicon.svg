@@ -1,1 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="80" fill="#0b5c7a"/><path d="M112 88h296v92H204v244h-92z" fill="#fff"/><path d="M232 208h148v88H232z" fill="#f2b33d"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16">
+  <!-- Vẽ trên lưới 16px để icon tab luôn nét. Bản lớn: brand/logo.svg ở repo F-Work-document. -->
+  <rect width="16" height="16" rx="3" fill="#0b5c7a"/>
+  <rect x="3" y="3" width="10" height="12" rx="1.5" fill="#fff"/>
+  <rect x="6" y="4" width="4" height="1" rx=".5" fill="#0b5c7a"/>
+  <path fill="#f2b33d" d="M7 0h2v4.5H7z"/>
+  <path fill="#0b5c7a" d="M6 6h5v2H8v1h2v2H8v2H6z"/>
+</svg>
