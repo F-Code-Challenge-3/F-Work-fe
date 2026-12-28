@@ -35,3 +35,5 @@ The app currently runs on **mock data**, so no BE is needed. Password for all ac
    - List: `features/jobs/pages/JobListPage.jsx` and `features/jobs/hooks/useJobs.js`
 3. In `src/app/router.jsx`, replace that screen's `<ComingSoonPage />` with your page.
 4. When the BE API is ready, change only `services.js`: replace the mock code with the line marked "API thật" (real API).
+
+....
