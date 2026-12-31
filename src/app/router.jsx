@@ -1,5 +1,6 @@
 import { createBrowserRouter, Navigate } from "react-router";
 import { LoginPage } from "../features/auth/pages/LoginPage";
+import { RegisterPage } from "../features/auth/pages/RegisterPage";
 import { JobListPage } from "../features/jobs/pages/JobListPage";
 import { PageMessage } from "../shared/components/PageMessage";
 import { ROLES } from "../shared/constants/roles";
@@ -15,7 +16,7 @@ export const router = createBrowserRouter([
     children: [
       { path: "/", element: <Navigate to="/jobs" replace /> },
       { path: "/login", element: <LoginPage /> },
-      { path: "/register", element: <ComingSoonPage uc="UC-01" title="Đăng ký" /> },
+      { path: "/register", element: <RegisterPage /> },
       { path: "/jobs", element: <JobListPage /> },
       { path: "/jobs/:jobId", element: <ComingSoonPage uc="UC-09" title="Chi tiết tin" /> },
 

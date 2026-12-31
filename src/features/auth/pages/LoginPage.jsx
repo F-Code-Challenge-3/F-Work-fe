@@ -1,10 +1,12 @@
 import { useState } from "react";
 import { Link, Navigate, useLocation, useNavigate } from "react-router";
-import { Button } from "../../../shared/components/Button";
 import { Input } from "../../../shared/components/Input";
 import { PageMessage } from "../../../shared/components/PageMessage";
 import { HOME_BY_ROLE } from "../../../shared/constants/roles";
 import { useAuth } from "../../../shared/hooks/useAuth";
+import { AuthShell } from "../components/AuthShell";
+import shellStyles from "../components/AuthShell.module.css";
+import { PasswordInput } from "../components/PasswordInput";
 import styles from "./LoginPage.module.css";
 
 // Viết điều kiện theo errorCode của BE, không theo message.
@@ -35,6 +37,7 @@ export function LoginPage() {
 
   // Trang bị chặn trước đó, để đăng nhập xong thì quay lại.
   const from = location.state?.from;
+  const successMessage = location.state?.successMessage;
 
   function handleChange(event) {
     const { name, value } = event.target;
@@ -64,9 +67,22 @@ export function LoginPage() {
   if (account) return <Navigate to={from ?? HOME_BY_ROLE[activeRole]} replace />;
 
   return (
-    <div className={styles.page}>
-      <h1>Đăng nhập</h1>
+    <AuthShell
+      asideTitle="Đăng nhập để tiếp tục hành trình"
+      title="Đăng nhập"
+      subtitle="Chào mừng quay lại với F-Work."
+      footer={
+        <>
+          Chưa có tài khoản? <Link to="/register">Đăng ký</Link>
+        </>
+      }
+    >
       <form className={styles.form} onSubmit={handleSubmit} noValidate>
+        {!formError && successMessage && (
+          <p className={styles.success} role="status">
+            {successMessage}
+          </p>
+        )}
         {formError && (
           <p className={styles.error} role="alert">
             {formError}
@@ -77,26 +93,24 @@ export function LoginPage() {
           name="email"
           type="email"
           autoComplete="email"
+          placeholder="tenban@example.com"
           value={form.email}
           onChange={handleChange}
           error={fieldErrors.email}
         />
-        <Input
+        <PasswordInput
           label="Mật khẩu"
           name="password"
-          type="password"
           autoComplete="current-password"
+          placeholder="Nhập mật khẩu"
           value={form.password}
           onChange={handleChange}
           error={fieldErrors.password}
         />
-        <Button type="submit" isLoading={isSubmitting}>
-          Đăng nhập
-        </Button>
+        <button type="submit" className={shellStyles.submitButton} disabled={isSubmitting}>
+          {isSubmitting ? "Đang xử lý..." : "Đăng nhập"}
+        </button>
       </form>
-      <p>
-        Chưa có tài khoản? <Link to="/register">Đăng ký</Link>
-      </p>
-    </div>
+    </AuthShell>
   );
 }
