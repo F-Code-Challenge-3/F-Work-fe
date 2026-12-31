@@ -1,0 +1,15 @@
+.form {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.error {
+  padding: var(--space-3);
+  border-radius: var(--radius);
+  background: var(--color-danger-soft);
+  color: var(--color-danger);
+}
+
+.inlineLink {
+  white-space: nowrap;
+}
