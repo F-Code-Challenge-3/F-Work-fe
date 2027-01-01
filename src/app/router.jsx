@@ -8,6 +8,7 @@ import { AppLayout } from "../shared/layouts/AppLayout";
 import { ComingSoonPage } from "./ComingSoonPage";
 import { RequireRole } from "./RequireRole";
 import { StyleGuidePage } from "./StyleGuidePage";
+import ProfilePage from "../features/profile/pages/ProfilePage";
 
 // Làm xong màn hình nào thì thay <ComingSoonPage /> ở dòng đó bằng trang thật.
 export const router = createBrowserRouter([
@@ -25,7 +26,7 @@ export const router = createBrowserRouter([
         children: [
           { path: "/applications", element: <ComingSoonPage uc="UC-12" title="Hồ sơ ứng tuyển" /> },
           { path: "/cvs", element: <ComingSoonPage uc="UC-10" title="CV của tôi" /> },
-          { path: "/profile", element: <ComingSoonPage uc="UC-03" title="Hồ sơ cá nhân" /> },
+          { path: "/profile", element: <ProfilePage /> },
           { path: "/verification", element: <ComingSoonPage uc="UC-04" title="Xác thực danh tính" /> },
           { path: "/company/register", element: <ComingSoonPage uc="UC-05" title="Trở thành nhà tuyển dụng" /> },
         ],
