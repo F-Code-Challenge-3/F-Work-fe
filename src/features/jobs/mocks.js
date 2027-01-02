@@ -1,5 +1,17 @@
+import { ApiError } from "../../lib/apiClient.js";
+
 const inDays = (days) => new Date(Date.now() + days * 24 * 60 * 60 * 1000).toISOString();
 const PAGE_SIZE = 6;
+const MOCK_RECRUITER_JOBS = new Map();
+let nextMockJobId = 1;
+const MOCK_RECRUITER_COMPANY = {
+  companyId: "mock-company-1",
+  name: "Công ty TNHH Công nghệ F-Tech Việt Nam",
+  status: "APPROVED",
+  address: "TP. Hồ Chí Minh",
+  website: null,
+  description: null,
+};
 
 // [tiêu đề, công ty, kỹ năng, loại hình, hình thức, địa điểm, lương min, lương max (triệu), còn mấy ngày]
 const ROWS = [
@@ -53,4 +65,58 @@ export function searchMockJobs(params) {
     totalItems: matches.length,
     totalPages: Math.ceil(matches.length / PAGE_SIZE),
   };
+}
+
+export function getMockRecruiterCompany() {
+  return { ...MOCK_RECRUITER_COMPANY };
+}
+
+const copyJob = (job) => ({
+  ...job,
+  skills: [...job.skills],
+  requirements: job.requirements.map((requirement) => ({ ...requirement })),
+});
+
+export function createMockJob(payload) {
+  const job = {
+    jobId: `mock-job-${nextMockJobId++}`,
+    ...payload,
+    status: "DRAFT",
+    company: {
+      name: "Doanh nghiệp của bạn",
+      address: null,
+      website: null,
+      description: null,
+    },
+  };
+  MOCK_RECRUITER_JOBS.set(job.jobId, job);
+  return copyJob(job);
+}
+
+export function updateMockJob(jobId, payload) {
+  const job = MOCK_RECRUITER_JOBS.get(jobId);
+  if (!job) {
+    throw new ApiError({ status: 404, errorCode: "JOB_NOT_FOUND", message: "Job not found." });
+  }
+  if (!["DRAFT", "REJECTED"].includes(job.status)) {
+    throw new ApiError({ status: 409, errorCode: "INVALID_STATUS", message: "Job cannot be edited." });
+  }
+
+  const updatedJob = { ...job, ...payload };
+  MOCK_RECRUITER_JOBS.set(jobId, updatedJob);
+  return copyJob(updatedJob);
+}
+
+export function submitMockJob(jobId) {
+  const job = MOCK_RECRUITER_JOBS.get(jobId);
+  if (!job) {
+    throw new ApiError({ status: 404, errorCode: "JOB_NOT_FOUND", message: "Job not found." });
+  }
+  if (!["DRAFT", "REJECTED"].includes(job.status)) {
+    throw new ApiError({ status: 409, errorCode: "INVALID_STATUS", message: "Job cannot be submitted." });
+  }
+
+  const submittedJob = { ...job, status: "PENDING_REVIEW" };
+  MOCK_RECRUITER_JOBS.set(jobId, submittedJob);
+  return copyJob(submittedJob);
 }
