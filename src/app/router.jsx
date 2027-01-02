@@ -1,6 +1,7 @@
 import { createBrowserRouter, Navigate } from "react-router";
 import { LoginPage } from "../features/auth/pages/LoginPage";
 import { RegisterPage } from "../features/auth/pages/RegisterPage";
+import { CreateJobPage } from "../features/jobs/pages/CreateJobPage";
 import { JobListPage } from "../features/jobs/pages/JobListPage";
 import { PageMessage } from "../shared/components/PageMessage";
 import { ROLES } from "../shared/constants/roles";
@@ -34,7 +35,7 @@ export const router = createBrowserRouter([
         element: <RequireRole role={ROLES.RECRUITER} />,
         children: [
           { path: "/recruiter/jobs", element: <ComingSoonPage uc="UC-08" title="Tin của doanh nghiệp" /> },
-          { path: "/recruiter/jobs/new", element: <ComingSoonPage uc="UC-07" title="Đăng tin mới" /> },
+          { path: "/recruiter/jobs/new", element: <CreateJobPage /> },
           { path: "/recruiter/jobs/:jobId/applications", element: <ComingSoonPage uc="UC-14" title="Sàng lọc hồ sơ" /> },
           { path: "/recruiter/company", element: <ComingSoonPage uc="UC-05" title="Doanh nghiệp" /> },
         ],
